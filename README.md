@@ -111,6 +111,12 @@ npm run samples   # re-downloads and checks the sample scans
 
 They cover exact round trips at every bit depth, encryption binding and tamper detection, the audit chain and Merkle proofs (against the RFC definitions up to 70 leaves), the access-control matrix, lending (expiry, revocation, forged expiry), break-glass (no plaintext stored, wrong codes, revocation), the bit-exact proof, and in the browser every feature end to end.
 
+## Why TypeScript
+
+The record format, the pixel-hiding code, the encryption, the Merkle log and the proofs live in one core package that runs unchanged on the server, in the browser demo and in the tests. That is what lets your browser check a claim with the same code the server used to make it. Strict types keep every sealed record, loan, log entry and proof in one shape end to end, so a field cannot quietly mean different things on each side.
+
+The threat model, and what MedVault does not protect against, is in [SECURITY.md](SECURITY.md).
+
 ## Tech
 
 TypeScript · React 19 · Vite · Tailwind CSS 4 · Bricolage Grotesque and JetBrains Mono (variable) · Node.js 22 · Fastify · node:sqlite · @noble/ciphers, @noble/hashes, @noble/curves (AES-GCM, HKDF, scrypt, Ed25519) · fast-png · fflate · Zod · Vitest · Playwright

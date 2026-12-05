@@ -41,6 +41,15 @@ function sampleScans(): SeedScans {
   return out;
 }
 
+/**
+ * Proxy hops whose X-Forwarded-For is believed. Believing all of it lets a client pick its own
+ * address and walk past the per-address limits on login and break-glass. TRUST_PROXY=0 trusts none.
+ */
+function trustedHops(): number {
+  const n = Number(process.env.TRUST_PROXY ?? 1);
+  return Number.isInteger(n) && n >= 0 ? n : 1;
+}
+
 /** Demo users are opt-in: on in development, off in production unless DEMO_SEED=on. */
 function demoSeedEnabled(): boolean {
   const v = process.env.DEMO_SEED;
@@ -60,7 +69,7 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
   const tlog = new TransparencyLog(() => db.auditAll(), logKey);
   if ((opts.seed ?? demoSeedEnabled()) && db.countUsers() === 0) seedDemo(db, vault, await hashPassword(DEMO_PASSWORD), sampleScans());
 
-  const app = Fastify({ logger: opts.logger ?? false, trustProxy: true, bodyLimit: 256 * 1024 });
+  const app = Fastify({ logger: opts.logger ?? false, trustProxy: trustedHops() > 0 ? (_addr: string, hop: number) => hop < trustedHops() : false, bodyLimit: 256 * 1024 });
   await app.register(helmet, { contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], styleSrc: ["'self'", "'unsafe-inline'"], imgSrc: ["'self'", "data:", "blob:"], fontSrc: ["'self'", "data:"], workerSrc: ["'self'"], connectSrc: ["'self'"] } } });
   await app.register(cookie);
   await app.register(rateLimit, { max: 300, timeWindow: "1 minute" });
