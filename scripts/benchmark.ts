@@ -9,7 +9,7 @@
  * 5 runs) and whether extraction gives back the exact payload and the exact original pixels.
  */
 import { randomBytes } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
 import { decodePng, embed, encryptRecord, estimateCapacity, extract, pixelHash, ssim, type Gray } from "../packages/core/src/index";
 
@@ -140,5 +140,6 @@ ${caps.map((c) => `| ${c.image} | ${c.layer1} | ${c.max} | ${c.bpp} |`).join("\n
 
 A sealed record (the clinical text, compressed and encrypted with AES-256-GCM) is ${sealed.length} bytes here.
 `;
+mkdirSync("docs", { recursive: true });
 writeFileSync("docs/measurements.md", md);
 console.log("\nWrote docs/measurements.md");

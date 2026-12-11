@@ -1,6 +1,6 @@
 # Sample images
 
-Real, openly licensed medical images, used by `npm run benchmark` (results in [docs/measurements.md](../docs/measurements.md)) and by the live demo's walkthrough and seeded records. `npm run samples` downloads every source again, checks it against the SHA-256 below and rebuilds the PNG.
+Real, openly licensed medical images, used by `npm run benchmark` and by the live demo's walkthrough and seeded records. `npm run samples` downloads every source again, checks it against the SHA-256 below and rebuilds the PNG.
 
 They are anonymised, publicly published research images. They show no one known to this project, and the clinical notes the demo attaches to them are fictional.
 
