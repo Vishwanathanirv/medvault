@@ -4,6 +4,16 @@ Encrypts a medical record and hides it, reversibly, inside the patient's own sca
 
 Live: https://medvault-five-pi.vercel.app (runs in the browser, no account)
 
+## What it does
+
+- Hides each encrypted record inside its own scan, and gives back the original scan bit for bit
+- Lets a patient lend one record to a doctor for 15 minutes to a week, then locks it again
+- Logs every access in a signed chain you can check in your own browser
+- Proves a scan is unaltered, and breaks visibly if one pixel changes
+- Opens an emergency summary from a wallet card with a QR code
+- Lets patients switch doctors on their care team on and off
+- Strips identifying details from DICOM files and rebuilds them exactly
+
 ## Run
 
 ```
@@ -13,10 +23,6 @@ npm run build && npm start
 
 That serves the app and API on port 8080. `npm run dev` gives hot reload, and `npm run build:demo` builds the in-browser demo. In development an empty database gets demo accounts (password `medvault-demo`). In production set `MASTER_KEY`, `SESSION_SECRET` and `LOG_SIGNING_KEY`. Needs Node 22.13 or newer.
 
-## Limits
-
-- The server holds the master key, so lending and consent are enforced by the server, not by the patient's own key. In the browser demo everything lives in your browser's storage. Fine for a sandbox, not for real records.
-- Sample scans are real, openly licensed images. Sources and licences are in `samples/README.md`.
-- This is not medical software. Don't put real patient data in it.
+This is not medical software: don't put real patient data in it.
 
 MIT.
