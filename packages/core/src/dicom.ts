@@ -1,4 +1,4 @@
-import type { Gray } from "./rdh";
+import type { Gray } from "./gray";
 
 /**
  * DICOM (Part 10) support for single-frame grayscale images such as CT, MR and X-ray:

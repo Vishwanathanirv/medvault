@@ -1,396 +1,67 @@
 @import "tailwindcss";
 
 /*
- * MedVault is a health wallet you hold and lend. One theme, dark: scans read best on black, and
- * the wallet sits on a graphite surface like a light box that has been switched off. Colour carries
- * meaning and nothing else: phosphor mint for "sealed / verified", amber for time (a loan that will
- * expire), coral for emergency and failure.
+ * MedVault: one dark theme. Scans read best on black. Colour carries meaning and nothing else:
+ * phosphor mint for sealed and verified, amber for settings that cost quality, coral for the
+ * emergency layer and for failure.
  */
 :root {
   --bg: #07080a;
-  --bg-2: #0b0d10;
-  --panel: #111317;
-  --panel-2: #171a1f;
-  --panel-3: #1e2228;
-  --line: #242930;
+  --panel: #0e1013;
+  --panel-2: #14171b;
+  --line: #22272d;
   --line-2: #323840;
   --ink: #eef2ef;
   --muted: #a4aca8;
-  --faint: #838a86;
+  --faint: #8a918d;
   --accent: #7df0c2;
   --accent-ink: #03140d;
-  --accent-soft: rgba(125, 240, 194, 0.1);
   --amber: #ffc46b;
-  --amber-ink: #1d1000;
-  --amber-soft: rgba(255, 196, 107, 0.11);
   --coral: #ff6f61;
-  --coral-ink: #200403;
-  --coral-soft: rgba(255, 111, 97, 0.12);
-  --sky: #9ccaff;
   --film: #000;
-  --film-ink: #e9efec;
-  --overlay: #d8ffe9;
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 60px -28px rgba(0, 0, 0, 0.95);
-  /* A spring that overshoots a little and settles, for things that move into place. */
-  --spring: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.5%, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: dark;
-  /* Shared by both palettes before the theme switch was removed. */
-  --accent-2: #7c5cff;
-  --ok: #138a5b;
-  --ok-soft: rgba(19, 138, 91, 0.1);
-  --warn: #b26a00;
-  --warn-soft: rgba(178, 106, 0, 0.11);
-  --bad: #d12f3c;
-  --bad-soft: rgba(209, 47, 60, 0.1);
-  --blob-1: rgba(224, 67, 108, 0.16);
-  --blob-2: rgba(124, 92, 255, 0.14);
 }
-
 @theme inline {
   --color-bg: var(--bg);
-  --color-bg-2: var(--bg-2);
   --color-panel: var(--panel);
   --color-panel-2: var(--panel-2);
-  --color-panel-3: var(--panel-3);
   --color-line: var(--line);
   --color-line-2: var(--line-2);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-accent-soft: var(--accent-soft);
   --color-amber: var(--amber);
-  --color-amber-ink: var(--amber-ink);
-  --color-amber-soft: var(--amber-soft);
   --color-coral: var(--coral);
-  --color-coral-ink: var(--coral-ink);
-  --color-coral-soft: var(--coral-soft);
-  --color-sky: var(--sky);
-  --color-ok: var(--accent);
-  --color-ok-soft: var(--accent-soft);
-  --color-warn: var(--amber);
-  --color-warn-soft: var(--amber-soft);
-  --color-bad: var(--coral);
-  --color-bad-soft: var(--coral-soft);
   --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
+html, body, #root { height: 100%; background: var(--bg); color: var(--ink); }
+body { font-family: var(--font-sans); font-variation-settings: "opsz" 14; -webkit-font-smoothing: antialiased; font-style: normal; }
+* { font-style: normal !important; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-variation-settings: "opsz" 32; letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+::selection { background: rgba(125, 240, 194, 0.28); }
 
-html,
-body,
-#root {
-  min-height: 100%;
-  background: var(--bg);
-  color: var(--ink);
-}
-body {
-  font-family: var(--font-sans);
-  font-variation-settings: "opsz" 14;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  /* A faint dot grid, like the surface of a light box. */
-  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 22px 22px;
-  background-attachment: fixed;
-}
-::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-
-@layer components {
-  /* Display type: Bricolage's optical size and width axes, set wide and tight for headlines. */
-  .display {
-    font-variation-settings: "opsz" 96, "wdth" 92;
-    font-weight: 720;
-    letter-spacing: -0.035em;
-    line-height: 0.95;
-  }
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--faint);
-  }
-  .tnum {
-    font-variant-numeric: tabular-nums;
-  }
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    box-shadow: var(--shadow);
-  }
-  .label {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--muted);
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    height: 2.5rem;
-    padding: 0 1.1rem;
-    border-radius: 999px;
-    font-size: 0.92rem;
-    font-weight: 600;
-    border: 1px solid var(--line-2);
-    background: var(--panel-2);
-    color: var(--ink);
-    cursor: pointer;
-    transition:
-      transform 0.35s var(--spring),
-      border-color 0.15s,
-      background 0.15s;
-  }
-  .btn:hover:not(:disabled) {
-    border-color: color-mix(in oklab, var(--accent) 45%, var(--line-2));
-    background: var(--panel-3);
-  }
-  .btn:active:not(:disabled) {
-    transform: scale(0.96);
-  }
-  .btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-  .btn-accent {
-    border-color: transparent;
-    color: var(--accent-ink);
-    background: var(--accent);
-    box-shadow: 0 0 0 1px rgba(125, 240, 194, 0.25), 0 10px 30px -12px rgba(125, 240, 194, 0.55);
-  }
-  .btn-accent:hover:not(:disabled) {
-    border-color: transparent;
-    background: color-mix(in oklab, var(--accent) 88%, white);
-  }
-  .btn-amber {
-    border-color: transparent;
-    color: var(--amber-ink);
-    background: var(--amber);
-  }
-  .btn-amber:hover:not(:disabled) {
-    border-color: transparent;
-    background: color-mix(in oklab, var(--amber) 88%, white);
-  }
-  .btn-coral {
-    border-color: transparent;
-    color: var(--coral-ink);
-    background: var(--coral);
-  }
-  .btn-coral:hover:not(:disabled) {
-    border-color: transparent;
-    background: color-mix(in oklab, var(--coral) 88%, white);
-  }
-  .btn-ghost {
-    background: transparent;
-    border-color: transparent;
-  }
-  .btn-danger {
-    color: var(--coral);
-    background: var(--coral-soft);
-    border-color: transparent;
-  }
-  .field {
-    height: 2.8rem;
-    width: 100%;
-    border-radius: 14px;
-    border: 1px solid var(--line-2);
-    background: var(--bg-2);
-    color: var(--ink);
-    padding: 0 0.95rem;
-    font-size: 0.95rem;
-    transition:
-      border-color 0.15s,
-      box-shadow 0.15s;
-  }
-  .field::placeholder {
-    color: var(--faint);
-  }
-  .field:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-soft);
-  }
-  textarea.field {
-    height: auto;
-    padding: 0.75rem 0.95rem;
-  }
-  .kbd {
-    display: inline-grid;
-    place-items: center;
-    min-width: 1.45rem;
-    height: 1.45rem;
-    padding: 0 0.35rem;
-    border-radius: 6px;
-    border: 1px solid var(--line-2);
-    border-bottom-width: 2px;
-    background: var(--panel-2);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--muted);
-  }
-  /* A scan: true black behind the image. */
-  .film {
-    position: relative;
-    background: var(--film);
-    color: var(--film-ink);
-    border-radius: 18px;
-  }
-  /* Scanner text in the corners of an image. */
-  .overlay {
-    position: absolute;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    line-height: 1.5;
-    color: var(--overlay);
-    text-shadow: 0 1px 2px #000;
-    pointer-events: none;
-  }
-  .skeleton {
-    background: linear-gradient(100deg, var(--panel-2) 30%, var(--panel-3) 50%, var(--panel-2) 70%);
-    background-size: 300% 100%;
-    animation: shimmer 1.4s linear infinite;
-    border-radius: 14px;
-  }
-}
-
-:focus-visible:not([tabindex="-1"]) {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-@keyframes shimmer {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: -50% 0;
-  }
-}
-
-/* Decrypting: a scan line passes once over a newly opened record. */
-@keyframes scanline {
-  from {
-    transform: translateY(-4%);
-    opacity: 0.9;
-  }
-  to {
-    transform: translateY(104%);
-    opacity: 0;
-  }
-}
-.scanline {
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  box-shadow: 0 0 16px var(--accent);
-  animation: scanline 1.4s ease-in forwards;
-  pointer-events: none;
-}
-@keyframes rise {
-  from {
-    transform: translateY(28px) scale(0.985);
-    opacity: 0;
-  }
-}
-.rise {
-  animation: rise 0.6s var(--spring) both;
-}
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-}
-.fade {
-  animation: fade 0.25s ease-out both;
-}
-@keyframes pop {
-  from {
-    transform: scale(0.6);
-    opacity: 0;
-  }
-}
-.pop {
-  animation: pop 0.5s var(--spring) both;
-}
-@keyframes pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 111, 97, 0.55);
-  }
-  100% {
-    box-shadow: 0 0 0 14px rgba(255, 111, 97, 0);
-  }
-}
-.pulse-ring {
-  animation: pulse-ring 1.8s ease-out infinite;
-}
-
-/* Page changes cross-fade and slide a little (View Transitions API, where supported). */
-::view-transition-old(root) {
-  animation: 0.18s ease-in both vt-out;
-}
-::view-transition-new(root) {
-  animation: 0.42s var(--ease-out) both vt-in;
-}
-@keyframes vt-out {
-  to {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-}
-@keyframes vt-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-  .scanline {
-    display: none;
-  }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-  }
-}
-
-/* Printing from the emergency card section prints the card alone, at wallet size. */
-@media print {
-  body {
-    background: #fff;
-  }
-  body * {
-    visibility: hidden;
-  }
-  .print-card,
-  .print-card * {
-    visibility: visible;
-  }
-  .print-card {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 85.6mm;
-    max-width: none;
-    box-shadow: none;
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-}
+.field { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 0.55rem 0.7rem; font-size: 14.5px; color: var(--ink); }
+.field::placeholder { color: var(--faint); }
+.field:focus { border-color: var(--accent); outline: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; border-radius: 10px; padding: 0.6rem 1rem; font-weight: 600; font-size: 14.5px; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--ink); transition: background 0.15s, border-color 0.15s, transform 0.15s; }
+.btn:hover:not(:disabled) { border-color: var(--muted); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn-primary:hover:not(:disabled) { background: #9af5d1; border-color: #9af5d1; }
+.btn-quiet { background: transparent; border-color: transparent; color: var(--muted); padding: 0.4rem 0.6rem; }
+.seg { display: inline-flex; background: var(--panel-2); border: 1px solid var(--line); border-radius: 11px; padding: 3px; gap: 2px; }
+.seg button { padding: 0.35rem 0.75rem; border-radius: 8px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.seg button[aria-pressed="true"], .seg button[aria-selected="true"] { background: var(--ink); color: #0b0d10; }
+.seg button:disabled { opacity: 0.4; cursor: not-allowed; }
+.label { font-size: 12.5px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.meter { height: 6px; border-radius: 99px; background: var(--panel-2); overflow: hidden; }
+.meter > i { display: block; height: 100%; border-radius: 99px; transition: width 0.25s, background 0.25s; }
+canvas.film { image-rendering: pixelated; background: var(--film); }
+details > summary { cursor: pointer; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

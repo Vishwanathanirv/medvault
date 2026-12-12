@@ -1,0 +1,597 @@
+{
+ "generated": "2026-12-12",
+ "node": "v24.21.0",
+ "capacity": [
+  {
+   "scan": "Chest X-ray (drawn)",
+   "width": 1024,
+   "height": 1024,
+   "usableShare": 0.4895944595336914,
+   "tiers": [
+    {
+     "setting": 1,
+     "fullBytes": 5085,
+     "emergencyBytes": 1517
+    },
+    {
+     "setting": 2,
+     "fullBytes": 10214,
+     "emergencyBytes": 3301
+    },
+    {
+     "setting": 3,
+     "fullBytes": 20695,
+     "emergencyBytes": 6869
+    },
+    {
+     "setting": 4,
+     "fullBytes": 41657,
+     "emergencyBytes": 13782
+    }
+   ]
+  },
+  {
+   "scan": "Brain MRI (drawn)",
+   "width": 768,
+   "height": 768,
+   "usableShare": 0.6462368435329862,
+   "tiers": [
+    {
+     "setting": 1,
+     "fullBytes": 3747,
+     "emergencyBytes": 1071
+    },
+    {
+     "setting": 2,
+     "fullBytes": 7538,
+     "emergencyBytes": 2409
+    },
+    {
+     "setting": 3,
+     "fullBytes": 15343,
+     "emergencyBytes": 5085
+    },
+    {
+     "setting": 4,
+     "fullBytes": 30953,
+     "emergencyBytes": 10214
+    }
+   ]
+  },
+  {
+   "scan": "Dental panoramic (drawn)",
+   "width": 1280,
+   "height": 640,
+   "usableShare": 0.572880859375,
+   "tiers": [
+    {
+     "setting": 1,
+     "fullBytes": 4639,
+     "emergencyBytes": 1517
+    },
+    {
+     "setting": 2,
+     "fullBytes": 9322,
+     "emergencyBytes": 3078
+    },
+    {
+     "setting": 3,
+     "fullBytes": 18911,
+     "emergencyBytes": 6200
+    },
+    {
+     "setting": 4,
+     "fullBytes": 38089,
+     "emergencyBytes": 12667
+    }
+   ]
+  }
+ ],
+ "quality": [
+  {
+   "scan": "Chest X-ray (drawn)",
+   "setting": 1,
+   "changedShare": 0.03036785125732422,
+   "psnr": 63.30666297303323,
+   "ssim": 0.9996496720177284,
+   "chiP": 1.8094367367269822e-50,
+   "chiPCover": 1.0623311917710934e-53,
+   "chiPControl": 0.9973817555611493,
+   "pairTestSamples": 31840,
+   "rs": 0.1169691828844974,
+   "rsCover": 0.04532683143243734,
+   "rsControl": 0.07311620511369527,
+   "pngBytes": 539984
+  },
+  {
+   "scan": "Chest X-ray (drawn)",
+   "setting": 2,
+   "changedShare": 0.06041431427001953,
+   "psnr": 60.31940510459403,
+   "ssim": 0.999304174751811,
+   "chiP": 3.3202068890514734e-86,
+   "chiPCover": 2.2089345669783963e-96,
+   "chiPControl": 0.9999722340928017,
+   "pairTestSamples": 63344,
+   "rs": 0.19140577185856197,
+   "rsCover": 0.04532683143243734,
+   "rsControl": 0.10112654615456627,
+   "pngBytes": 540842
+  },
+  {
+   "scan": "Chest X-ray (drawn)",
+   "setting": 3,
+   "changedShare": 0.12176990509033203,
+   "psnr": 57.275403933278106,
+   "ssim": 0.9986000261188134,
+   "chiP": 1.222908591732684e-198,
+   "chiPCover": 7.065319210783351e-197,
+   "chiPControl": 0.9996940866857723,
+   "pairTestSamples": 127680,
+   "rs": 0.32083735304914307,
+   "rsCover": 0.04532683143243734,
+   "rsControl": 0.15315140185884138,
+   "pngBytes": 542570
+  },
+  {
+   "scan": "Chest X-ray (drawn)",
+   "setting": 4,
+   "changedShare": 0.2428598403930664,
+   "psnr": 54.277246556043515,
+   "ssim": 0.9972118099691953,
+   "chiP": 0,
+   "chiPCover": 0,
+   "chiPControl": 0.9999999151324933,
+   "pairTestSamples": 254656,
+   "rs": 0.5842144764233955,
+   "rsCover": 0.04532683143243734,
+   "rsControl": 0.26628835298897374,
+   "pngBytes": 545672
+  },
+  {
+   "scan": "Brain MRI (drawn)",
+   "setting": 1,
+   "changedShare": 0.03985765245225695,
+   "psnr": 62.12568644954381,
+   "ssim": 0.9996028535510796,
+   "chiP": 1.0723765865e-314,
+   "chiPCover": 1.01e-321,
+   "chiPControl": 0.8877162839262415,
+   "pairTestSamples": 23504,
+   "rs": 0.7343734339211109,
+   "rsCover": 0.7315006590633641,
+   "rsControl": 0.7252172439266757,
+   "pngBytes": 319704
+  },
+  {
+   "scan": "Brain MRI (drawn)",
+   "setting": 2,
+   "changedShare": 0.07930670844184028,
+   "psnr": 59.13770435643016,
+   "ssim": 0.9992079533362109,
+   "chiP": 0,
+   "chiPCover": 0,
+   "chiPControl": 0.9670030020979576,
+   "pairTestSamples": 46776,
+   "rs": 0.7388702357194629,
+   "rsCover": 0.7315006590633641,
+   "rsControl": 0.7223081559119798,
+   "pngBytes": 320040
+  },
+  {
+   "scan": "Brain MRI (drawn)",
+   "setting": 3,
+   "changedShare": 0.16140238444010416,
+   "psnr": 56.05170414487247,
+   "ssim": 0.9983918040997165,
+   "chiP": 0,
+   "chiPCover": 0,
+   "chiPControl": 0.999997257373369,
+   "pairTestSamples": 95192,
+   "rs": 0.7435593614793659,
+   "rsCover": 0.7315006590633641,
+   "rsControl": 0.7271046089478047,
+   "pngBytes": 320746
+  },
+  {
+   "scan": "Brain MRI (drawn)",
+   "setting": 4,
+   "changedShare": 0.3216637505425347,
+   "psnr": 53.056782394324635,
+   "ssim": 0.9968035382554885,
+   "chiP": 0,
+   "chiPCover": 0,
+   "chiPControl": 0.9982886355111481,
+   "pairTestSamples": 189720,
+   "rs": 0.7586601824283521,
+   "rsCover": 0.7315006590633641,
+   "rsControl": 0.752725049084979,
+   "pngBytes": 322015
+  },
+  {
+   "scan": "Dental panoramic (drawn)",
+   "setting": 1,
+   "changedShare": 0.036065673828125,
+   "psnr": 62.55986310183981,
+   "ssim": 0.9996774287588914,
+   "chiP": 7.759246939439046e-11,
+   "chiPCover": 1.7881861985324866e-10,
+   "chiPControl": 0.7632034818034055,
+   "pairTestSamples": 29544,
+   "rs": 0.06837466898674131,
+   "rsCover": 0,
+   "rsControl": 0.021383317626072745,
+   "pngBytes": 445255
+  },
+  {
+   "scan": "Dental panoramic (drawn)",
+   "setting": 2,
+   "changedShare": 0.070994873046875,
+   "psnr": 59.61853373949502,
+   "ssim": 0.9993654622804847,
+   "chiP": 6.869385734225295e-22,
+   "chiPCover": 6.099487512013788e-23,
+   "chiPControl": 0.9287020732248872,
+   "pairTestSamples": 58152,
+   "rs": 0.12155516904842106,
+   "rsCover": 0,
+   "rsControl": 0.06586950601289883,
+   "pngBytes": 445612
+  },
+  {
+   "scan": "Dental panoramic (drawn)",
+   "setting": 3,
+   "changedShare": 0.14162109375,
+   "psnr": 56.61952416716428,
+   "ssim": 0.9987353788483961,
+   "chiP": 1.8119765574067007e-84,
+   "chiPCover": 1.5402356970695124e-59,
+   "chiPControl": 0.9972942558445519,
+   "pairTestSamples": 116016,
+   "rs": 0.2710650108407085,
+   "rsCover": 0,
+   "rsControl": 0.11909834231778922,
+   "pngBytes": 446203
+  },
+  {
+   "scan": "Dental panoramic (drawn)",
+   "setting": 4,
+   "changedShare": 0.285552978515625,
+   "psnr": 53.57393666350822,
+   "ssim": 0.9974609046601826,
+   "chiP": 0,
+   "chiPCover": 1.1793283848237473e-90,
+   "chiPControl": 0.9963367224354787,
+   "pairTestSamples": 233920,
+   "rs": 0.5091458176472348,
+   "rsCover": 0,
+   "rsControl": 0.24875092354256792,
+   "pngBytes": 447633
+  }
+ ],
+ "headerCheck": {
+  "vaultsFlagged": 12,
+  "vaults": 12,
+  "scansFlagged": 0,
+  "scans": 3
+ },
+ "roundTrip": {
+  "runs": 12,
+  "fullRecovered": 12,
+  "emergencyOnlyEmergencyFields": 12,
+  "largestChangeToAnySample": 1
+ },
+ "speed": {
+  "fullKeyMs": 2667.8,
+  "emergencyKeyMs": 6969.4,
+  "argonProfiles": {
+   "full": "64 MB, 3 passes",
+   "emergency": "128 MB, 4 passes"
+  },
+  "runs": [
+   {
+    "scan": "Chest X-ray (drawn)",
+    "pixels": 1048576,
+    "embedMs": 210,
+    "pngWriteMs": 97.8,
+    "pngReadMs": 33.8,
+    "extractMs": 202.2
+   },
+   {
+    "scan": "Brain MRI (drawn)",
+    "pixels": 589824,
+    "embedMs": 95.2,
+    "pngWriteMs": 56.1,
+    "pngReadMs": 23.4,
+    "extractMs": 137.5
+   },
+   {
+    "scan": "Dental panoramic (drawn)",
+    "pixels": 819200,
+    "embedMs": 145.9,
+    "pngWriteMs": 77.6,
+    "pngReadMs": 30.2,
+    "extractMs": 170.9
+   }
+  ]
+ },
+ "payloadCurve": {
+  "scan": "Chest X-ray",
+  "note": "Attachment bytes are random, so they cannot be compressed.",
+  "rows": [
+   {
+    "attachmentKB": 1,
+    "packedBytes": 1421,
+    "setting": 1
+   },
+   {
+    "attachmentKB": 4,
+    "packedBytes": 4504,
+    "setting": 1
+   },
+   {
+    "attachmentKB": 8,
+    "packedBytes": 8606,
+    "setting": 2
+   },
+   {
+    "attachmentKB": 16,
+    "packedBytes": 16799,
+    "setting": 3
+   },
+   {
+    "attachmentKB": 24,
+    "packedBytes": 24988,
+    "setting": 4
+   },
+   {
+    "attachmentKB": 32,
+    "packedBytes": 33184,
+    "setting": 4
+   },
+   {
+    "attachmentKB": 48,
+    "packedBytes": 49576,
+    "setting": null
+   }
+  ]
+ },
+ "hostile": [
+  {
+   "name": "PNG that claims 65535 by 65535",
+   "bytes": 68,
+   "rejected": true,
+   "ms": 0.3,
+   "why": "Size limit is checked before any pixel memory is reserved.",
+   "message": "Pictures larger than 4096 by 4096 pixels are not opened."
+  },
+  {
+   "name": "Compression bomb (about 240 MB from a small file)",
+   "bytes": 233338,
+   "rejected": true,
+   "ms": 8.7,
+   "why": "Inflation stops at the size the header promises.",
+   "message": "The picture data expands to more than its header allows."
+  },
+  {
+   "name": "Text file renamed to .png",
+   "bytes": 1000,
+   "rejected": true,
+   "ms": 0.1,
+   "why": "The first eight bytes must be the PNG signature.",
+   "message": "This is not a PNG picture."
+  },
+  {
+   "name": "PNG cut off in the middle",
+   "bytes": 222397,
+   "rejected": true,
+   "ms": 0.1,
+   "why": "A missing end or bad checksum is refused.",
+   "message": "The PNG file is cut off."
+  },
+  {
+   "name": "PNG with a damaged checksum",
+   "bytes": 444795,
+   "rejected": true,
+   "ms": 1.3,
+   "why": "Every chunk checksum is verified.",
+   "message": "The PNG file is damaged (checksum mismatch)."
+  },
+  {
+   "name": "Empty file",
+   "bytes": 0,
+   "rejected": true,
+   "ms": 0,
+   "why": "No bytes, nothing to read.",
+   "message": "This is not a PNG picture."
+  }
+ ],
+ "wrongSecret": {
+  "rejectedWithTestKey": true,
+  "ms": 163.3,
+  "scanWithNoRecordRejected": true,
+  "msNoRecord": 122.4,
+  "realKeyNote": "With the real key settings a wrong passphrase costs one full key derivation before it is refused."
+ },
+ "damage": [
+  {
+   "kind": "lowest bit flipped",
+   "setting": 1,
+   "noiseShare": 0,
+   "trials": 4,
+   "recovered": 4
+  },
+  {
+   "kind": "lowest bit flipped",
+   "setting": 1,
+   "noiseShare": 0.0005,
+   "trials": 4,
+   "recovered": 4
+  },
+  {
+   "kind": "lowest bit flipped",
+   "setting": 1,
+   "noiseShare": 0.002,
+   "trials": 4,
+   "recovered": 4
+  },
+  {
+   "kind": "lowest bit flipped",
+   "setting": 1,
+   "noiseShare": 0.01,
+   "trials": 4,
+   "recovered": 0
+  },
+  {
+   "kind": "lowest bit flipped",
+   "setting": 1,
+   "noiseShare": 0.03,
+   "trials": 4,
+   "recovered": 0
+  },
+  {
+   "kind": "lowest bit flipped",
+   "setting": 3,
+   "noiseShare": 0,
+   "trials": 4,
+   "recovered": 4
+  },
+  {
+   "kind": "lowest bit flipped",
+   "setting": 3,
+   "noiseShare": 0.0005,
+   "trials": 4,
+   "recovered": 4
+  },
+  {
+   "kind": "lowest bit flipped",
+   "setting": 3,
+   "noiseShare": 0.002,
+   "trials": 4,
+   "recovered": 4
+  },
+  {
+   "kind": "lowest bit flipped",
+   "setting": 3,
+   "noiseShare": 0.01,
+   "trials": 4,
+   "recovered": 0
+  },
+  {
+   "kind": "lowest bit flipped",
+   "setting": 3,
+   "noiseShare": 0.03,
+   "trials": 4,
+   "recovered": 0
+  },
+  {
+   "kind": "up or down one level",
+   "setting": 1,
+   "noiseShare": 0,
+   "trials": 4,
+   "recovered": 4
+  },
+  {
+   "kind": "up or down one level",
+   "setting": 1,
+   "noiseShare": 0.0005,
+   "trials": 4,
+   "recovered": 0
+  },
+  {
+   "kind": "up or down one level",
+   "setting": 1,
+   "noiseShare": 0.002,
+   "trials": 4,
+   "recovered": 0
+  },
+  {
+   "kind": "up or down one level",
+   "setting": 1,
+   "noiseShare": 0.01,
+   "trials": 4,
+   "recovered": 0
+  },
+  {
+   "kind": "up or down one level",
+   "setting": 1,
+   "noiseShare": 0.03,
+   "trials": 4,
+   "recovered": 0
+  },
+  {
+   "kind": "up or down one level",
+   "setting": 3,
+   "noiseShare": 0,
+   "trials": 4,
+   "recovered": 4
+  },
+  {
+   "kind": "up or down one level",
+   "setting": 3,
+   "noiseShare": 0.0005,
+   "trials": 4,
+   "recovered": 0
+  },
+  {
+   "kind": "up or down one level",
+   "setting": 3,
+   "noiseShare": 0.002,
+   "trials": 4,
+   "recovered": 0
+  },
+  {
+   "kind": "up or down one level",
+   "setting": 3,
+   "noiseShare": 0.01,
+   "trials": 4,
+   "recovered": 0
+  },
+  {
+   "kind": "up or down one level",
+   "setting": 3,
+   "noiseShare": 0.03,
+   "trials": 4,
+   "recovered": 0
+  }
+ ],
+ "lossy": [
+  {
+   "jpegQuality": 100,
+   "recovered": false,
+   "changedShare": 0.09324359893798828
+  },
+  {
+   "jpegQuality": 95,
+   "recovered": false,
+   "changedShare": 0.7577457427978516
+  },
+  {
+   "jpegQuality": 75,
+   "recovered": false,
+   "changedShare": 0.8401174545288086
+  }
+ ],
+ "passphrases": [
+  {
+   "text": "password",
+   "bits": 6
+  },
+  {
+   "text": "Password1!",
+   "bits": 16
+  },
+  {
+   "text": "qwertyuiop",
+   "bits": 6
+  },
+  {
+   "text": "correct horse battery",
+   "bits": 63
+  },
+  {
+   "text": "amber-lantern-quartz-harbor-47",
+   "bits": 99
+  }
+ ]
+}
